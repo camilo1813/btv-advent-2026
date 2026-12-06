@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080706">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<title>BTV | Advent 2026 Comic Series</title>
+<link rel="canonical" href="https://camilo1813.github.io/btv-advent-2026/teaser/">
+<meta name="description" content="Two friends. Two perspectives. One purpose. Starting from 09.12.2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beyond The Vote">
+<meta property="og:title" content="BTV | Advent 2026 Comic Series">
+<meta property="og:description" content="Two friends. Two perspectives. One purpose. Starting from 09.12.2026.">
+<meta property="og:url" content="https://camilo1813.github.io/btv-advent-2026/teaser/">
+<meta property="og:image" content="https://camilo1813.github.io/btv-advent-2026/teaser/assets/btv-advent-2026-storm.jpg">
+<meta property="og:image:secure_url" content="https://camilo1813.github.io/btv-advent-2026/teaser/assets/btv-advent-2026-storm.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="2340">
+<meta property="og:image:alt" content="Storm and Borsche in the Beyond The Vote Advent 2026 Comic Series poster, starting from 09.12.2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTV | Advent 2026 Comic Series">
+<meta name="twitter:description" content="Two friends. Two perspectives. One purpose. Starting from 09.12.2026.">
+<meta name="twitter:image" content="https://camilo1813.github.io/btv-advent-2026/teaser/assets/btv-advent-2026-storm.jpg">
+<meta name="twitter:image:alt" content="Storm and Borsche in the Beyond The Vote Advent 2026 Comic Series poster, starting from 09.12.2026.">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main id="stage" aria-label="BTV Advent 2026 cinematic teaser">
+  <div id="photos" aria-hidden="true"><div class="plate"></div><div class="plate"></div></div>
+  <div id="special" aria-hidden="true">
+    <div id="calendar" hidden><div id="year" aria-label="Calendar year"></div></div>
+    <div id="archive" hidden><div class="archive-cards"></div><div id="yearMark"><span id="archiveYear"></span><small id="archiveCount"></small></div></div>
+    <div id="offertory" hidden></div>
+    <div id="services" hidden><div><b class="service-time">04:30</b><small>Service</small></div><div><b class="service-time">08:30</b><small>Service?</small></div><span>or</span></div>
+  </div>
+  <div id="motionPointer" hidden aria-hidden="true"><svg viewBox="0 0 28 32" focusable="false"><path d="M4 2 25 17 16 18 20 27 15 30 10 21 4 26Z"/></svg></div>
+  <div id="typography" aria-live="off"><div id="words"></div></div>
+  <section id="welcome">
+    <div class="openingLogo" aria-hidden="true">BTV</div>
+    <h1>Advent 2026<br>Comic Series</h1>
+    <button id="start" type="button">Play teaser</button>
+  </section>
+  <div id="controls" hidden>
+    <input id="seek" type="range" min="0" max="137.137" step=".001" value="0" aria-label="Playback position">
+    <div class="buttons">
+      <button id="play" type="button">Play</button>
+      <button id="replay" type="button">Replay</button>
+      <button id="mute" type="button" aria-pressed="false">Mute</button>
+      <select id="jump" aria-label="Jump to act"><option value="0">Act I</option><option value="19.845">Act II</option><option value="45.556">Act III</option><option value="68.714">Act IV</option><option value="97.329">Act V</option><option value="116.5">Act VI</option></select>
+      <button id="full" type="button">Full</button>
+      <output id="clock">0:00 / 2:17</output>
+    </div>
+  </div>
+  <div id="endCardTools">
+    <div id="engagement" hidden aria-label="Teaser engagement">
+      <button id="like" type="button" aria-pressed="false">Like</button>
+      <button id="share" type="button">Share</button>
+      <button id="finalReplay" type="button">Replay</button>
+    </div>
+    <aside id="musicCredit" hidden aria-label="Music credit">
+      <span class="credit-label">MUSIC CREDIT</span>
+      <span>Epic Heroic Cinematic Teaser Trailer Music - No Copyright</span>
+      <span><a href="https://tunetank.com/track/5221-life-is-inevitable/" target="_blank" rel="noopener noreferrer">Life Is Inevitable · Nick Froud</a> · <a href="https://www.youtube.com/watch?v=WSfVA1Dz4uA" target="_blank" rel="noopener noreferrer">Epic Sound Vibe</a></span>
+    </aside>
+  </div>
+  <output id="publicCounter" hidden aria-live="polite"></output>
+  <dialog id="shareDialog" aria-labelledby="shareHeading">
+    <div class="share-heading"><h2 id="shareHeading">Share the teaser</h2><button id="closeShare" type="button" aria-label="Close sharing">Close</button></div>
+    <a id="whatsAppShare" target="_blank" rel="noopener noreferrer">Share link on WhatsApp</a>
+    <button id="nativeShare" type="button">More sharing options</button>
+    <button id="nativePoster" type="button">Share Storm poster</button>
+    <a id="savePoster" href="assets/btv-advent-2026-storm.jpg" download="btv-advent-2026-storm.jpg">Save poster for WhatsApp Status</a>
+    <button id="copyLink" type="button">Copy teaser link</button>
+    <input id="publicLink" type="url" aria-label="Public teaser link" readonly>
+    <p id="shareStatus" role="status"></p>
+  </dialog>
+  <p id="error" role="status" hidden></p>
+</main>
+<audio id="music" preload="metadata" src="assets/silence.m4a"></audio>
+<script src="timeline.js"></script>
+<script type="module" src="engine.js"></script>
+<script type="module" src="sharing.js"></script>
+</body>
+</html>
+

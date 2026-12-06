@@ -1,0 +1,243 @@
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#080706;color:#f4efe6}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden}
+[hidden]{display:none!important}
+#stage{position:relative;overflow:hidden;isolation:isolate;container-type:size;width:min(100vw,calc(100vh * 6 / 13));height:min(100vh,calc(100vw * 13 / 6));width:min(100vw,calc(100dvh * 6 / 13));height:min(100dvh,calc(100vw * 13 / 6));aspect-ratio:6/13;background:#080706}
+#stage:fullscreen{margin:auto;width:min(100vw,calc(100dvh * 6 / 13));height:min(100dvh,calc(100vw * 13 / 6))}
+#photos,#special,#typography,.plate{position:absolute;inset:0;pointer-events:none}
+#photos{z-index:1}
+.plate{opacity:0}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+.plate.contain img{object-fit:contain;position:absolute;inset:11% 0;height:79%}
+.plate.church img{position:absolute;top:36%;left:-49%;width:225%;height:auto;object-fit:contain}
+#special{z-index:3}
+#calendar,#archive,#offertory,#services{position:absolute;inset:0;perspective:800px}
+#calendar,.archive-cards,#offertory{isolation:isolate}
+.calendar-cards,.archive-cards{position:absolute;inset:0;perspective:800px}
+.photo-card{position:absolute;display:grid;place-items:center;opacity:0;transform-origin:center}
+.photo-card img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.calendar-cards .photo-card{inset:34% 8% 16%}
+.archive-cards .photo-card{width:77%;height:62%;left:11.5%;top:28%}
+#offertory .photo-card{inset:36% 6% 26%}
+#year{position:absolute;bottom:3.5%;left:10%;right:10%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw;text-align:center;z-index:2}
+.digit{height:20cqw;position:relative;perspective:45cqw;background:#201b16}
+.half{position:absolute;inset-inline:0;height:50%;overflow:hidden;background:linear-gradient(#342e25,#1e1b17);color:#f3e5c9;backface-visibility:hidden}
+.half.top{top:0}
+.half.bottom{bottom:0;background:linear-gradient(#41372a,#201c17)}
+.half span{position:absolute;left:0;right:0;height:20cqw;display:grid;place-items:center;font:700 17cqw/1 'Courier New',monospace}
+.half.top span{top:0}
+.half.bottom span{bottom:0}
+.half.flap.top{transform-origin:50% 100%;z-index:2}
+.half.flap.bottom{transform-origin:50% 0%;z-index:2}
+.digit::after{content:"";position:absolute;top:calc(50% - .15cqw);left:0;right:0;height:.3cqw;background:#0b0907;z-index:4}
+#yearMark{position:absolute;bottom:8%;width:100%;text-align:center;font-size:13cqw;color:#ead9ba;font-weight:850;letter-spacing:-.05em;text-shadow:0 2px 18px #080706;z-index:2}
+#services{background:radial-gradient(ellipse at center,#2e261a,#080706 72%)}
+#services div{position:absolute;inset-inline:0;top:37%;text-align:center;font-weight:850;font-size:25cqw;line-height:1;color:#ead9bd;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+#services div+div{top:59%;color:#b29d7c}
+#typography{z-index:4;text-align:center;display:grid;place-items:center;padding:9cqw 8cqw}
+#words{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;position:relative;perspective:850px}
+.line{font-weight:720;font-size:8.5cqw;line-height:1.11;letter-spacing:-.04em;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;max-width:100%;text-shadow:0 .04em .10em #080706,0 .06em .33em #080706d2}
+.word{display:inline-block;transform-origin:50% 76%;max-width:100%}
+.line.body{font-size:6.5cqw;line-height:1.23;font-weight:600}
+.line.hero,.line.question,.line.quote{font-size:12.2cqw;font-weight:850;color:#f1d8a8;line-height:1.03}
+.line.question{color:#f4efe6}
+.line.small,.line.kicker{font-size:4.1cqw;line-height:1.35;letter-spacing:.09em;text-transform:none;color:#e8ca93;font-weight:650}
+.line.year{font-size:17cqw;font-weight:850}
+.line.date{font-size:11.8cqw;font-weight:850;color:#e8ca93}
+.line.letter{font-size:28cqw;line-height:.94;color:#e8ca93;font-weight:900}
+.line.tamil{font-family:'Nirmala UI','Noto Sans Tamil','Tamil Sangam MN',Latha,sans-serif;letter-spacing:normal}
+#typography.top{align-items:start;padding-top:13cqw}
+#typography.calendarText{align-items:start;padding-top:8cqw}
+.calendarText #words{gap:1.3cqw}
+.calendarText .line.body{font-size:5.1cqw}
+.calendarText .line.display{font-size:6.4cqw}
+#typography.archiveText{align-items:start;padding-top:8cqw}
+.archiveText #words{gap:1.7cqw}
+.archiveText .line{font-size:5.8cqw}
+#typography.archiveFinal .line{font-size:10.3cqw;font-weight:850}
+#typography.serviceText{align-items:start;padding-top:12cqw}
+.serviceText .line{font-size:7.3cqw}
+#typography.ritual .line{font-size:9.6cqw;font-weight:770}
+#typography.prime .line.question{font-size:11.2cqw;font-weight:850;line-height:1.04}
+#typography.courage{align-items:start;padding-top:13cqw}
+.courage #words{gap:4cqw}
+.courage .line.display{font-size:8cqw}
+.courage .line.hero{font-size:9.4cqw}
+#typography.historical .line{max-width:96%}
+.historical .line.body{font-size:5.8cqw}
+.historical .line.small{font-size:3.4cqw}
+#typography.openingIdentity{align-items:center}
+#typography.openingIdentity #words{min-height:85cqw;display:grid;grid-template-rows:20cqw 36cqw 10cqw 14cqw;gap:1.5cqw}
+.openingIdentity .brand{font-size:9.4cqw;font-weight:850;color:#f4efe6;white-space:nowrap}
+.openingIdentity .churchName{font-size:10.25cqw;font-weight:850;line-height:1.03}
+.openingIdentity .churchPlace{font-size:5.3cqw;color:#e8ca93}
+.openingIdentity .presents{font-size:8.2cqw;letter-spacing:.12em;color:#e8ca93;font-weight:850}
+.brand-part{display:inline-block;white-space:nowrap}
+.brand-part b{color:#e8ca93}
+.brand-tail{display:inline-block;overflow:hidden;vertical-align:bottom}
+#typography.logo #words{height:75cqw}
+#typography.logo .line.letter{position:absolute;top:10cqw}
+.logo .line:nth-child(1){left:8%}.logo .line:nth-child(2){left:38%}.logo .line:nth-child(3){right:6%}
+.logo .line.kicker{position:absolute;top:43cqw;letter-spacing:.42em;font-size:5cqw}
+#typography.featureType #words{gap:2cqw}
+.featureType .mainWord{font-size:20.3cqw;font-weight:850;letter-spacing:-.065em;color:#f1d8a8}
+.featureType .lead,.featureType .endWords{font-size:8.1cqw;font-weight:700}
+#typography.curtainType{padding-top:41cqw}
+.curtainType .line.mainWord{font-size:13.4cqw}
+.curtainType .line.lead{font-size:6.4cqw}
+#typography.weights .line.quote{font-size:9.65cqw;line-height:1.09}
+#typography.nameScene #words{height:82cqw;margin-top:17cqw}
+.nameScene .line{position:absolute;inset-inline:0;margin:auto}
+.nameScene .name{font-size:18.3cqw;top:32cqw;color:#f1d8a8;font-weight:850;white-space:nowrap}
+.nameScene.borsche .name{font-size:15.7cqw}
+.nameScene .intro{top:11cqw;font-size:6.8cqw}
+.nameScene .descriptor{top:54cqw;font-size:7.5cqw;color:#f4efe6}
+.nameScene .descriptor.replacement{top:32cqw;font-size:9.3cqw}
+#typography.characters{padding-top:34cqw}
+.characters .line.body{font-size:7.1cqw}
+.characters .line.display{font-size:9.2cqw}
+.characters .line.hero{font-size:12.4cqw}
+#typography.manifesto{padding-top:25cqw}
+.manifesto .line.hero{font-size:14.25cqw}
+.manifesto .line.long{font-size:11.6cqw}
+#typography.finale .line.hero{font-size:9.3cqw}
+#typography.finale .line.tamil{font-size:3.55cqw}
+#typography.finale .line.closingBrand{font-size:7.5cqw;white-space:nowrap}
+#typography.finale .line.small{letter-spacing:.035em}
+#welcome,#controls,#error{position:absolute;z-index:5}
+#welcome{inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 48% 40%,#221b14,#080706 65%);padding:7%;gap:2.2cqw}
+.openingLogo{font-size:26cqw;line-height:.94;color:#e8ca93;font-weight:900;letter-spacing:-.08em}
+#welcome h1{font-size:7cqw;margin:0 0 3cqw}
+button,select{font:inherit;font-size:12px;color:#eee;background:#282522;border:0;border-radius:10px;padding:7px 9px;cursor:pointer}
+#start{background:#e8ca93;color:#15120d;font-size:4.3cqw;font-weight:750;padding:12px 22px}
+#controls{z-index:6;inset:auto 0 0;padding:12px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000d)}
+#controls.concealed{visibility:hidden}
+#seek{width:100%;accent-color:#e8ca93;margin:0 0 3px}
+.buttons{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#clock{font-size:11px;margin-left:auto;font-variant-numeric:tabular-nums}
+#error{z-index:7;left:6%;right:6%;bottom:16%;font-size:13px;text-align:center;color:#ffdfa9;background:#251b13;padding:.6em}
+@media(max-width:360px){button,select{font-size:11px;padding:6px}}
+#diagnostic{position:absolute;z-index:10;top:max(env(safe-area-inset-top),5px);left:5px;max-width:97%;padding:3px 6px;border-radius:5px;background:#17120fec;color:#ffdfaf;font:11px/1.45 monospace}
+#diagnostic summary{cursor:pointer}
+#diagnostic pre{margin:.3em 0;white-space:pre-wrap}
+#diagnostic button{padding:4px 6px;font-size:11px}
+@font-face{font-family:Archivo BTV;src:url(assets/fonts/ArchivoBlack-Regular.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:Hind BTV;src:url(assets/fonts/HindMadurai-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+#welcome{align-content:end;gap:4cqw;padding:7cqw 8cqw 17cqw;background:#0c0907 url(assets/final-storm-eyes.webp) center 27%/cover no-repeat;isolation:isolate}
+.openingLogo,#welcome h1{font-family:Archivo BTV,Arial,sans-serif;font-weight:900;letter-spacing:-.035em}
+.openingLogo{font-size:21cqw;color:#f5d699}
+#welcome h1{font-size:7.6cqw;line-height:1.02;text-transform:uppercase;text-shadow:0 2px 14px #110900}
+#start{min-height:48px;border-radius:40px;font-weight:800}
+.line.letter,.line.hero,.line.quote,.line.name,.line.mainWord,.line.year,.line.date,.line.presents,.line.churchName,.line.closingBrand{font-family:Archivo BTV,Arial,sans-serif;font-weight:900;letter-spacing:-.045em}
+.line.tamil{font-family:Hind BTV,'Nirmala UI',sans-serif;font-weight:600;letter-spacing:normal}
+#typography.prime .line.question{font-family:Archivo BTV,Arial,sans-serif;font-size:10.25cqw;font-weight:900;letter-spacing:-.028em;line-height:1.11}
+#typography .line.challenge{font-family:Archivo BTV,Arial,sans-serif;font-size:12.8cqw;font-weight:900;line-height:1.07;color:#fff1df}
+#typography.calendarText .line.challenge{font-size:16cqw}
+#typography.weights .line.quote{font-size:9.5cqw}
+.featureType .mainWord{font-size:20cqw}
+.curtainType .line.mainWord{font-size:13cqw;line-height:1.01}
+.nameScene .name{font-size:17.6cqw}
+.nameScene.borsche .name{font-size:14.6cqw}
+.manifesto .line.hero{font-size:13.75cqw}
+.manifesto .line.long{font-size:10.9cqw}
+.courage .line.hero .semantic{font-family:Archivo BTV,Arial,sans-serif;font-size:1.29em;letter-spacing:-.035em}
+.calendar-cards .photo-card img{box-shadow:0 14px 24px #1109007c}
+#typography.finale #words{transform:translateY(-12cqw)}
+#typography.characters.finale #words{transform:none}
+#typography.finale .line.closingBrand{font-size:7.1cqw}
+#engagement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#engagement button{min-height:46px;background:#211710;color:#f9e4b6;border-radius:40px;font-size:14px;font-weight:bold}
+#engagement button[aria-pressed="true"]{background:#f0d29a;color:#1c140c}
+#shareDialog{background:#1e1510;color:#f5e5c8;border:0;border-radius:18px;padding:17px;width:min(92%,380px);max-height:80%;overflow:auto;box-shadow:0 16px 55px #0009;z-index:12}
+#shareDialog::backdrop{background:#0009}
+.share-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.share-heading h2{font-size:20px;margin:0}
+#shareDialog>a,#shareDialog>button{display:block;width:100%;margin:6px 0;text-align:left;padding:13px;min-height:44px;border-radius:10px;text-decoration:none;font:inherit;background:#37291f;color:#fae8cd}
+#shareDialog>button:disabled{opacity:.48;cursor:default}
+#publicLink{font:inherit;width:100%;border:0;background:#322519;color:#f4d59d;border-radius:10px;padding:10px;margin:5px 0}
+#shareStatus{margin:6px 0 0;min-height:1.4em;font-size:13px;line-height:1.35}
+#publicCounter{position:absolute;z-index:8;bottom:4%;width:100%;text-align:center;color:#e3c98f;font-size:12px}
+#controls button,#controls select{min-height:38px;padding:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f7d496;outline-offset:2px}
+.featureType:not(.curtainType) .mainWord{font-size:17.5cqw;white-space:nowrap;overflow-wrap:normal}
+.featureType:not(.curtainType) .mainWord .word{white-space:nowrap;overflow-wrap:normal}
+/* Scripted interaction remains a visual layer, never an input target. */
+#motionPointer{position:absolute;top:0;left:0;z-index:5;width:6.1cqw;min-width:18px;pointer-events:none;transform-origin:14% 7%;color:#fff1cf}
+#motionPointer svg{display:block;width:100%;height:auto;fill:currentColor}
+#motionPointer[data-pressed="true"]{color:#f3b751}
+#archiveCount{font-size:.26em;letter-spacing:.1em;font-variant-numeric:tabular-nums;vertical-align:middle;margin-inline-start:.8em;color:#ead5a3}
+#typography.manifesto .line.hero{font-size:14.05cqw}
+#typography.manifesto .line.long{font-size:11.05cqw}
+@media(prefers-reduced-motion:reduce){#motionPointer{display:none!important}}
+/* The photo layer is always a cover plane. Only the physical archive and offers have their own object geometry. */
+.plate img{position:static;inset:auto;display:block;width:100%;height:100%;object-fit:cover}
+#stage[data-scene="21"]{background:#000}
+#typography.openingIdentity #words{height:83cqw;min-height:0;display:grid;grid-template-rows:none;justify-items:center}
+.openingIdentity .line{position:absolute;inset-inline:0;margin:auto;text-align:center}
+.openingIdentity .brand{top:11cqw;font-size:9.3cqw}
+.openingIdentity .churchName{top:31cqw;font-size:8.35cqw}
+.openingIdentity .churchPlace{top:52cqw;font-size:4.8cqw}
+.openingIdentity .presents{top:27cqw;font-size:8.9cqw}
+#services div{top:28%;line-height:.98}
+#services div+div{top:57%}
+#services small{display:block;font:700 5.5cqw/1.55 Arial,sans-serif;letter-spacing:.03em}
+#services > span{position:absolute;top:51%;left:0;right:0;text-align:center;font-size:5.4cqw;color:#d8c3a0}
+#typography.offeringType{align-items:start;padding-top:11cqw}
+.offeringType #words{gap:2cqw}
+#typography.offeringType .offeringAnchor{font-size:13.3cqw;letter-spacing:-.033em;line-height:1}
+.offeringType .offeringConnector{font-size:4.5cqw;opacity:.85}
+#typography.adventInterlude .line{font-size:13.8cqw}
+#typography.graceType #words{gap:2.4cqw}
+.graceType .salvation{font-size:12.3cqw}
+.graceType .grace{font-size:10.8cqw}
+.graceType .negation{font-size:17cqw;color:#f3a686}
+.graceType .burden{font-size:8.1cqw;color:#bdb7aa}
+.freedomType .freedom{font-size:7.8cqw}
+#typography.courage{align-items:start;padding-top:11cqw;height:46%;bottom:auto}
+.courage .line.hero{font-size:9.1cqw}
+#typography.courage .line.hero .semantic{font-size:1.37em}
+#typography.manifesto .line.hero{font-size:14.5cqw}
+#typography.manifesto .line.long{font-size:11.2cqw}
+#typography.finale .line.hero{font-size:10.1cqw}
+#typography.finale .line.closingBrand{font-size:7.7cqw}
+#stage[data-scene="23"] #typography.nameScene #words{top:27cqw}
+#stage[data-scene="23"] .nameScene .descriptor.replacement{top:37cqw}
+#stage[data-scene="29"] #typography.manifesto #words{top:45cqw}
+
+/* White type and an audio-timed red backing share one layout. The backing sits outside the glyph box. */
+:root{--semantic-red:#c81025}
+#stage,#welcome{color:#fff}
+.openingLogo{color:#fff}
+#start{background:var(--semantic-red);color:#fff}
+#stage #typography .line,#stage #typography .word,#stage #typography .brand-part b{color:#fff}
+#typography .line{text-shadow:0 .035em .10em #000,0 .05em .18em #000c}
+#typography .word[data-accent]{position:relative;isolation:isolate;font-weight:inherit;z-index:0}
+#typography .word[data-accent].accent-solid{text-shadow:none}
+#typography .word[data-accent]::before{
+  content:"";position:absolute;z-index:-1;inset:-.015em -.045em;
+  background:var(--semantic-red);opacity:var(--accent-fill,0);pointer-events:none;
+}
+#typography .word[data-accent="press"]::before{
+  transform-origin:center;transform:scale(calc(.82 + .18 * var(--accent-fill,0)));
+}
+#typography .word[data-accent="rise"]::before{
+  transform-origin:50% 82%;transform:scaleY(calc(.67 + .33 * var(--accent-fill,0)));
+}
+#typography .word[data-accent="sequence"]::before{
+  transform-origin:left;transform:scaleX(calc(.40 + .60 * var(--accent-fill,0)));
+}
+#motionPointer{color:#fff}
+#motionPointer[data-pressed="true"]{color:var(--semantic-red)}
+#year .half,#yearMark,#archiveCount,#services div,#services > span{color:#fff}
+#services .service-time{display:inline-block;padding:0 .10em;font-weight:900}
+#services .time-selected .service-time{color:#fff;background:var(--semantic-red)}
+#typography.prime{padding-inline:5cqw}
+#typography.prime .line.question{text-wrap:balance}
+#typography.concluding{align-items:start;padding-top:24cqw}
+#typography.concluding .line:first-child{font-family:Archivo BTV,Arial,sans-serif;font-size:8.4cqw;line-height:1.17;font-weight:900}
+#typography.concluding .line.date{font-size:10.4cqw}
+#endCardTools{position:absolute;z-index:6;left:6%;right:6%;bottom:max(3cqw,env(safe-area-inset-bottom));display:grid;gap:2.2cqw;pointer-events:none}
+#endCardTools #engagement,#musicCredit a{pointer-events:auto}
+#musicCredit{display:grid;justify-items:center;gap:2px;color:#e3e3e3;text-align:center;font:400 clamp(10px,2.75cqw,14px)/1.22 Arial,sans-serif}
+#musicCredit .credit-label{font-size:.86em;letter-spacing:.09em;font-weight:700}
+#musicCredit a{font-weight:700;color:#fff;text-underline-offset:.15em}
