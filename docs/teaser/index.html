@@ -41,7 +41,6 @@
     <div class="openingLogo" aria-hidden="true">BTV</div>
     <h1>Advent 2026<br>Comic Series</h1>
     <button id="start" type="button">Play teaser</button>
-    <button class="privacy-button" type="button" data-privacy>Privacy choices</button>
   </section>
   <div id="controls" hidden>
     <input id="seek" type="range" min="0" max="137.137" step=".001" value="0" aria-label="Playback position">
@@ -77,16 +76,6 @@
     <button id="copyLink" type="button">Copy teaser link</button>
     <input id="publicLink" type="url" aria-label="Public teaser link" readonly>
     <p id="shareStatus" role="status"></p>
-    <button type="button" data-privacy>Privacy choices</button>
-  </dialog>
-  <dialog id="privacyDialog" aria-labelledby="privacyTitle">
-    <h2 id="privacyTitle">Optional audience analytics</h2>
-    <p>Allow BTV to measure teaser playback, reactions and share-link arrivals using a random browser ID. It expires after 90 days. Playback and sharing work with analytics off. A reaction is also saved on this browser so you can change or withdraw it.</p>
-    <p>Umami receives approved analytics events. A share link may contain a random reference for that attempt. Your viewer ID stays out of the link.</p>
-    <p id="privacyState" role="status"></p>
-    <button id="analyticsAllow" type="button">Allow analytics</button>
-    <button id="analyticsDecline" type="button">Keep analytics off</button>
-    <form method="dialog"><button type="submit">Close</button></form>
   </dialog>
   <p id="error" role="status" hidden></p>
 </main>

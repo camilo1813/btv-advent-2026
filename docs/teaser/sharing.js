@@ -1,7 +1,6 @@
 import {releaseDate} from './release.js';
 import { settings } from './config.js';
 import { emit } from './analytics.js';
-import { shareToken } from './audience.js';
 
 const shareDialog = document.querySelector('#shareDialog');
 const status = document.querySelector('#shareStatus');
@@ -81,15 +80,14 @@ document.querySelector('#share').addEventListener('click',event => {
   shareDialog.showModal();
 });
 whatsapp.addEventListener('click',() => {
-  const share_id=shareToken();
-  emit('share_whatsapp_attempted',{ share_method:'whatsapp',share_id });
+  emit('share_whatsapp_attempted',{ share_method:'whatsapp' });
 });
 document.querySelector('#savePoster').addEventListener('click',() => {
-  emit('poster_download_clicked',{ share_method:'download',share_id:shareToken() });
+  emit('poster_download_clicked',{ share_method:'download' });
   note('Poster download requested. Open the saved image in WhatsApp to add it to Status.');
 });
-function handoff(method, data, share_id) {
-  const fields={share_method:method,share_id};
+function handoff(method, data) {
+  const fields={share_method:method};
   emit(method==='poster'?'share_poster_attempted':'share_native_attempted',fields);
   try {
     // Call share synchronously within the click. The File is already prepared.
@@ -108,16 +106,13 @@ function handoff(method, data, share_id) {
 }
 native.addEventListener('click',() => {
   if (!nativeSupport()) return;
-  const id=shareToken();
-  handoff('system',{ title:'BTV | Advent 2026 Comic Series', text:`${text}\n\n${slogan}`, url:publicUrl },id);
+  handoff('system',{ title:'BTV | Advent 2026 Comic Series', text:`${text}\n\n${slogan}`, url:publicUrl });
 });
 fileButton.addEventListener('click',() => {
   if (!poster || !nativeSupport()) return;
-  const id=shareToken();
-  handoff('poster',{ files:[poster], title:'BTV | Advent 2026 Comic Series', text:shareText },id);
+  handoff('poster',{ files:[poster], title:'BTV | Advent 2026 Comic Series', text:shareText });
 });
 document.querySelector('#copyLink').addEventListener('click',async () => {
-  const share_id=shareToken();
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) await navigator.clipboard.writeText(link.value);
     else {
@@ -125,12 +120,12 @@ document.querySelector('#copyLink').addEventListener('click',async () => {
       link.select();
       if (!document.execCommand('copy')) throw Error('manual');
     }
-    emit('share_link_copied',{ share_method:'copy',share_id });
+    emit('share_link_copied',{ share_method:'copy' });
     note('Link copied.');
   } catch {
     link.focus();
     link.select();
-    emit('share_copy_manual',{ share_method:'copy',share_id });
+    emit('share_copy_manual',{ share_method:'copy' });
     note('Select Copy in your browser to copy the highlighted link.');
   }
 });
