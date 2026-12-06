@@ -45,7 +45,7 @@ function send(record) {
   if (!enabled || !ready) return;
   try {
     const { name, fields } = record;
-    const promise = window.umami.track(({id,distinctId,...props})=>({ ...props, url:page.pathname, referrer:'', ...(name ? {name,data:fields} : {}) }));
+    const promise = window.umami.track(props=>({ ...props, url:page.pathname, referrer:'', ...(name ? {name,data:fields} : {}) }));
     Promise.resolve(promise).catch(()=>{});
   } catch {}
 }
@@ -74,6 +74,7 @@ export function report(name,fields={}) {
 export function setupAudience() {
   if (enabled || blocked() || (!test && !credentials?.websiteId)) return;
   enabled = true;
+  viewerId = getViewerId();
   if (!test) {
     let endpoint;
     try { endpoint = new URL(credentials.script); } catch { enabled=false; return; }
@@ -82,6 +83,7 @@ export function setupAudience() {
     script.src = endpoint.href;
     script.async = true;
     Object.assign(script.dataset,{websiteId:credentials.websiteId,autoTrack:'false',excludeSearch:'true',excludeHash:'true',doNotTrack:'true',domains:page.hostname});
+    if (viewerId) script.dataset.distinctId = viewerId;
     const installing=script;
     script.onload = () => {
       if (script!==installing || !enabled || typeof window.umami?.track !== 'function') return;
@@ -91,7 +93,6 @@ export function setupAudience() {
     script.onerror = () => { if(script===installing){queue.length=0;script=null;} };
     document.head.append(script);
   }
-  viewerId = getViewerId();
   dispatch({name:null});
   report('teaser_landing');
   if (source) report('shared_link_arrival',{share_method:source});
