@@ -1,7 +1,7 @@
 import { settings } from './config.js';
 
 const PREVIOUS_CHOICE = 'btv.analytics.consent.v1';
-const RETIRED_VIEWER_ID = 'btv.viewer.v1';
+const VIEWER_ID_KEY = 'btv.viewer.v1';
 const page = new URL(settings.canonical);
 const query = new URLSearchParams(location.search);
 const production = location.origin === page.origin && location.pathname === page.pathname;
@@ -22,6 +22,16 @@ export function randomId() {
     return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
   } catch { return null; }
 }
+
+function getViewerId() {
+  try {
+    const stored = localStorage.getItem(VIEWER_ID_KEY);
+    if (stored && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(stored)) return stored;
+    const id = randomId();
+    if (id) localStorage.setItem(VIEWER_ID_KEY,id);
+    return id;
+  } catch { return null; }
+}
 const source = ['whatsapp','system','copy','poster'].includes(query.get('utm_source')) && query.get('utm_campaign') === settings.campaign ? query.get('utm_source') : null;
 const credentials = production && !preview ? settings.umami.production : null;
 const agent=navigator.userAgent;
@@ -29,6 +39,7 @@ const browser=/Edg\//.test(agent)?'Edge':/Firefox|FxiOS/.test(agent)?'Firefox':/
 const os=/Android/.test(agent)?'Android':/iPhone|iPad|iPod/.test(agent)?'iOS':/Windows/.test(agent)?'Windows':/Macintosh/.test(agent)?'macOS':/Linux/.test(agent)?'Linux':'Other';
 const queue = [];
 let enabled = false, ready = false, script;
+let viewerId;
 
 function send(record) {
   if (!enabled || !ready) return;
@@ -52,6 +63,7 @@ export function report(name,fields={}) {
   const {playback_id,...metrics}=fields;
   dispatch({name,fields:{
     ...metrics, schema_version:2, event_id:event,
+    ...(viewerId?{viewer_id:viewerId}:{}),
     content_id:settings.contentId, release_id:settings.release, event_at:new Date().toISOString(),
     environment:test?'test':'production', device:matchMedia('(pointer: coarse)').matches?'touch':'desktop',
     browser_family:browser,os_family:os,width_band:innerWidth<480?'under 480':innerWidth<900?'480–899':'900+',
@@ -60,7 +72,6 @@ export function report(name,fields={}) {
 }
 
 export function setupAudience() {
-  try { localStorage.removeItem(RETIRED_VIEWER_ID); } catch {}
   if (enabled || blocked() || (!test && !credentials?.websiteId)) return;
   enabled = true;
   if (!test) {
@@ -80,6 +91,7 @@ export function setupAudience() {
     script.onerror = () => { if(script===installing){queue.length=0;script=null;} };
     document.head.append(script);
   }
+  viewerId = getViewerId();
   dispatch({name:null});
   report('teaser_landing');
   if (source) report('shared_link_arrival',{share_method:source});
