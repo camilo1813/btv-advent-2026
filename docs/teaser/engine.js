@@ -13,7 +13,6 @@ const archiveYear=$('#archiveYear'),archiveCount=$('#archiveCount');
 let currentMotion=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 for(const cue of cues)for(const l of cue.lines)if(l.text==='@release.display')l.text=releaseDate.display;
-analytics.initAnalytics(cues);
 const clamp=(p,a=0,b=1)=>Math.min(b,Math.max(a,p));
 const ease=p=>1-(1-clamp(p))**3;
 const phase=(now,start,len)=>clamp((now-start)/len);
@@ -25,6 +24,7 @@ const startedAt=performance.now();
 const cueAt=t=>cues.findIndex(cue=>t>=cue.start&&t<cue.end);
 const shotAt=t=>shots.findIndex(shot=>t>=shot.a&&t<shot.b);
 const acts=[0,19.845,45.556,68.714,97.329,116.5];
+analytics.initAnalytics(cues,acts,duration,music);
 const fade=.22;
 let active=false,ended=false,pendingSeek=null,request=0,wasDrawn=-1,lastTick=0;
 let scene=-1,visualTime=0,photoEvent='',specialEvent='',letterEvent='',visibleNarration=[];
@@ -707,6 +707,7 @@ async function start(replay=false){
   }catch{
     active=false;
     analytics.emit('playback_error',{ error_kind:'start' });
+    analytics.emit('audio_failed',{ error_kind:'start' });
     errorText('Playback could not start. Select Play teaser to try again.');
   }
 }
@@ -718,7 +719,7 @@ function requestFull() {
   }
   try {
     Promise.resolve(stage.requestFullscreen()).then(
-      ()=>analytics.emit('fullscreen_success'),
+      ()=>{},
       ()=>analytics.emit('fullscreen_failure',{ reason:'denied' })
     );
   } catch { analytics.emit('fullscreen_failure',{ reason:'denied' }); }
@@ -731,13 +732,15 @@ $('#start').addEventListener('click',()=>{
 $('#finalReplay').addEventListener('click',()=>start(true));
 play.addEventListener('click',()=>music.paused?start():music.pause());
 $('#replay').addEventListener('click',()=>start(true));
-seek.addEventListener('input',()=>seekTo(Number(seek.value),false));
-seek.addEventListener('change',()=>analytics.markSeek(visualTime,Number(seek.value)));
+let scrubStart=null;
+seek.addEventListener('input',()=>{scrubStart??=visualTime;seekTo(Number(seek.value),false);});
+seek.addEventListener('change',()=>{analytics.markSeek(scrubStart??visualTime,Number(seek.value));scrubStart=null;});
 $('#jump').addEventListener('change',()=>seekTo(Number($('#jump').value)));
 $('#mute').addEventListener('click',()=>{
   music.muted=!music.muted;
   content($('#mute'),music.muted?'Unmute':'Mute');
   $('#mute').setAttribute('aria-pressed',String(music.muted));
+  analytics.emit(music.muted?'audio_muted':'audio_unmuted');
 });
 const full=$('#full');
 if(!document.fullscreenEnabled)show(full,false);
@@ -747,7 +750,11 @@ else full.addEventListener('click',async()=>{
     else requestFull();
   }catch{errorText('Fullscreen is unavailable in this browser.');}
 });
-document.addEventListener('fullscreenchange',()=>{content(full,document.fullscreenElement?'Exit full':'Full');schedule();});
+document.addEventListener('fullscreenchange',()=>{
+  content(full,document.fullscreenElement?'Exit full':'Full');
+  analytics.emit(document.fullscreenElement?'fullscreen_entered':'fullscreen_exited');
+  schedule();
+});
 document.addEventListener('keydown',event=>{
   if(event.code==='Space'&&!['BUTTON','SELECT','INPUT'].includes(document.activeElement.tagName)){
     event.preventDefault();
@@ -756,12 +763,17 @@ document.addEventListener('keydown',event=>{
 });
 ['pointerdown','pointermove','focusin','focusout'].forEach(event=>stage.addEventListener(event,showControls));
 music.addEventListener('loadedmetadata',()=>{if(pendingSeek!==null)seekTo(pendingSeek);schedule();});
-music.addEventListener('error',()=>{analytics.emit('playback_error',{error_kind:'media',code:music.error?.code||0});errorText('The audio track could not be opened.');});
+music.addEventListener('error',()=>{
+  const fields={error_kind:'media',code:music.error?.code||0};
+  analytics.emit('playback_error',fields);analytics.emit('audio_failed',fields);
+  errorText('The audio track could not be opened.');
+});
 for(const name of ['play','pause','seeking','seeked','ended','waiting','playing']){
   music.addEventListener(name,()=>{
     record(trace.events,{type:name,audio:rounded(music.currentTime),wall:rounded(performance.now()-startedAt)});
     if(name==='ended')finishPlayback();
     if(name==='pause'&&!ended&&active&&captureTime===null)analytics.markPause();
+    if(name==='seeking'||name==='waiting')analytics.interrupt();
     if(name==='seeking'&&active&&Math.abs(music.currentTime-visualTime)>.26){
       epoch++;
       clearPhotos();
@@ -771,7 +783,7 @@ for(const name of ['play','pause','seeking','seeked','ended','waiting','playing'
     showControls();schedule();
   });
 }
-document.addEventListener('visibilitychange',()=>{lastTick=0;if(!document.hidden)schedule();});
+document.addEventListener('visibilitychange',()=>{lastTick=0;analytics.interrupt();if(!document.hidden)schedule();});
 reduce.addEventListener?.('change',schedule);
 window.addEventListener('resize',schedule);
 

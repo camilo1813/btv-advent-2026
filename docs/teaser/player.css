@@ -145,9 +145,13 @@ button,select{font:inherit;font-size:12px;color:#eee;background:#282522;border:0
 #typography.finale #words{transform:translateY(-12cqw)}
 #typography.characters.finale #words{transform:none}
 #typography.finale .line.closingBrand{font-size:7.1cqw}
-#engagement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#engagement{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 #engagement button{min-height:46px;background:#211710;color:#f9e4b6;border-radius:40px;font-size:14px;font-weight:bold}
 #engagement button[aria-pressed="true"]{background:#f0d29a;color:#1c140c}
+#welcome .privacy-button{position:absolute;bottom:4cqw;padding:6px 8px;background:#211710;color:#fff;font-size:12px}
+#privacyDialog{max-width:min(89vw,25rem);color:#fff;background:#211710;border:0;border-radius:10px;padding:18px;line-height:1.5}
+#privacyDialog::backdrop{background:#000a}
+#privacyDialog button{min-height:44px;margin:3px;background:#3e3028}
 #shareDialog{background:#1e1510;color:#f5e5c8;border:0;border-radius:18px;padding:17px;width:min(92%,380px);max-height:80%;overflow:auto;box-shadow:0 16px 55px #0009;z-index:12}
 #shareDialog::backdrop{background:#0009}
 .share-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
