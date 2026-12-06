@@ -4,7 +4,7 @@ export const settings = Object.freeze({
   campaign: 'btv_advent_2026',
   canonical: 'https://camilo1813.github.io/btv-advent-2026/teaser/',
   umami: {
-    production: { script: '', websiteId: '' }
+    production: { script: 'https://cloud.umami.is/script.js', websiteId: '85ea63c8-8df4-49bb-a488-2e492e43331d' }
   },
   publicCounter: { enabled: false, endpoint: '' }
 });
