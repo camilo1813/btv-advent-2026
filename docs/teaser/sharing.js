@@ -12,7 +12,8 @@ Two friends. Two perspectives. One purpose.
 
 Starting from ${releaseDate.display}`;
 const slogan = "Truth · Transparency · Responsibility";
-const shareText = url => `${text}\n\nWatch the official teaser:\n${url}\n\n${slogan}`;
+const publicUrl = settings.canonical;
+const shareText = `${text}\n\nWatch the official teaser:\n${publicUrl}\n\n${slogan}`;
 const like = document.querySelector('#like');
 const dislike = document.querySelector('#dislike');
 const native = document.querySelector('#nativeShare');
@@ -30,14 +31,6 @@ function savedReaction() {
   } catch { return reaction; }
 }
 reaction=savedReaction();
-function campaign(source, id) {
-  const url = new URL(settings.canonical);
-  url.searchParams.set('utm_source',source);
-  url.searchParams.set('utm_medium','share');
-  url.searchParams.set('utm_campaign',settings.campaign);
-  if(id)url.searchParams.set('sid',id);
-  return url.href;
-}
 function reflectReaction() {
   like.setAttribute('aria-pressed',String(reaction==='like'));
   like.textContent = reaction==='like' ? 'Unlike' : 'Like';
@@ -70,8 +63,8 @@ function nativeSupport() {
 }
 native.disabled = !nativeSupport();
 fileButton.disabled = true;
-link.value = campaign('copy');
-whatsapp.href = 'https://wa.me/?text='+encodeURIComponent(shareText(campaign('whatsapp')));
+link.value = publicUrl;
+whatsapp.href = 'https://wa.me/?text='+encodeURIComponent(shareText);
 function close() {
   shareDialog.close();
   previousFocus?.focus();
@@ -89,7 +82,6 @@ document.querySelector('#share').addEventListener('click',event => {
 });
 whatsapp.addEventListener('click',() => {
   const share_id=shareToken();
-  whatsapp.href='https://wa.me/?text='+encodeURIComponent(shareText(campaign('whatsapp',share_id)));
   emit('share_whatsapp_attempted',{ share_method:'whatsapp',share_id });
 });
 document.querySelector('#savePoster').addEventListener('click',() => {
@@ -117,16 +109,15 @@ function handoff(method, data, share_id) {
 native.addEventListener('click',() => {
   if (!nativeSupport()) return;
   const id=shareToken();
-  handoff('system',{ title:'BTV | Advent 2026 Comic Series', text:`${text}\n\n${slogan}`, url:campaign('system',id) },id);
+  handoff('system',{ title:'BTV | Advent 2026 Comic Series', text:`${text}\n\n${slogan}`, url:publicUrl },id);
 });
 fileButton.addEventListener('click',() => {
   if (!poster || !nativeSupport()) return;
   const id=shareToken();
-  handoff('poster',{ files:[poster], title:'BTV | Advent 2026 Comic Series', text:shareText(campaign('poster',id)) },id);
+  handoff('poster',{ files:[poster], title:'BTV | Advent 2026 Comic Series', text:shareText },id);
 });
 document.querySelector('#copyLink').addEventListener('click',async () => {
   const share_id=shareToken();
-  link.value=campaign('copy',share_id);
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) await navigator.clipboard.writeText(link.value);
     else {
