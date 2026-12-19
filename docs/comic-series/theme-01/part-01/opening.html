@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b0a">
+  <link rel="icon" href="data:,">
+  <title>BTV · Advent 2026 Cinematic Opening</title>
+  <style>@font-face{font-family:ArchivoBlack;src:url(https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/dd9a89a019b4849f66ab7545.ttf) format("truetype")}
+@font-face{font-family:HindMadurai;src:url(https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/fce32cd155130741e8dbae72.ttf) format("truetype");font-weight:600}:root{color-scheme:dark;--ivory:#f4e6cb;--gold:#e4bb83;--muted:#baa88e;--ink:#100d0b;--edge:#49362b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#090807;color:var(--ivory);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:clamp(8px,2vw,24px)}
+#cinema{position:relative;background:#080706;aspect-ratio:13/6}
+#viewport{display:grid;place-items:center;position:relative;width:100%;height:100%;container-type:size}
+#stage{position:relative;isolation:isolate;width:min(100cqw,calc(100cqh * 13 / 6));aspect-ratio:13/6;
+  overflow:hidden;background:#080706;container-type:inline-size}
+#book,#plate,#shade,#type,#entry{position:absolute;inset:0;width:100%;height:100%}
+#book{display:block}#plate{object-fit:contain}
+#shade{pointer-events:none;background:radial-gradient(ellipse at 47% 51%,transparent 44%,#100b08a0 100%),
+  linear-gradient(90deg,#0c0807d9 0%,#0c080779 33%,#0c08070a 75%)}
+#type{pointer-events:none}
+.title{position:absolute;left:7%;top:50%;width:81%;transform:translateY(-50%);color:#fff1d9;line-height:1}
+.title.advent{top:45%}.title.theme{top:42%}.title.part{top:48%}
+.lead{font:400 9.25cqw/.95 ArchivoBlack,system-ui,sans-serif;letter-spacing:-.07em;
+  text-shadow:0 .05em .12em #070504,0 .14em .38em #140c09d9}
+.identity .lead{font-size:12.8cqw;letter-spacing:-.085em;color:#ffeaca}
+.kicker{display:block;color:#efc992;font-size:1.42cqw;font-weight:750;letter-spacing:.27em;text-shadow:0 1px 8px #000}
+.title .kicker{margin-bottom:1.1cqw}.title .kicker:last-child{margin:.8cqw 0 0}
+.tamil,.theme-line{font:600 3.35cqw/1.35 HindMadurai,Latha,sans-serif;text-shadow:0 2px 4px #000,0 0 12px #000,0 0 21px #040302}
+.tamil{margin-top:1.0cqw}.theme-line{position:absolute;top:59%;left:7%;width:69%;font-size:2.85cqw;color:#fff2d9}
+.theme-line.extended{top:70%;font-size:2.65cqw;width:71%;padding:.25em .45em;background:#100b08b8}
+#entry{display:grid;align-items:center;padding-left:8%;background:linear-gradient(90deg,#100b08f5,#100b086e 58%,#100b080e)}
+#entry h1{margin:.11em 0 0;font:400 14cqw/.87 ArchivoBlack,system-ui,sans-serif;letter-spacing:-.09em;color:#ffebcb}
+.entry-series{font:400 3.6cqw/1.4 ArchivoBlack,system-ui,sans-serif;letter-spacing:-.055em}
+.entry-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.45cqw}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input[type="number"],textarea{background:#2a1d16;border:1px solid var(--edge);border-radius:5px;padding:.44em .66em}
+button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.55;cursor:default}
+#begin,#play{background:#edca91;color:#1c120b;border-color:#edca91;font-weight:750}
+#entry button{font-size:clamp(9px,1.48cqw,21px)}#entry-status,.rotate{margin:.4em 0 0;color:#e2c8a4;font-size:clamp(8px,1.25cqw,15px)}
+#entry-status:empty{display:none}
+@media(orientation:landscape){.rotate{display:none}}
+#cinema:fullscreen,#cinema.fallback{width:100%;height:100%;aspect-ratio:auto}
+#cinema.fallback{position:fixed;inset:0;z-index:20}
+@media(orientation:portrait){#cinema.turn #viewport{position:absolute;left:50%;top:50%;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
+#dock{position:absolute;z-index:5;bottom:max(9px,env(safe-area-inset-bottom));display:flex;gap:6px;transition:opacity .18s}
+#dock.sleep{opacity:0;visibility:hidden}
+#review{background:#17110e;border:1px solid var(--edge);padding:12px}
+.toolbar,.checks,.readout{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+output,summary{color:var(--gold)}.readout{justify-content:space-between;color:var(--muted);padding-bottom:8px}
+.seek{display:block;margin:.65em 0}.seek input,textarea,select,input[type="number"],input[type="range"]{width:100%;min-width:0}
+input{accent-color:var(--gold)}
+.review-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+fieldset{border:1px solid var(--edge);min-width:0}legend{color:var(--gold)}
+label{display:block}.checks{margin-top:8px;font-size:12px}textarea{display:block;resize:vertical;margin-bottom:7px}
+#credit,#layers{font-size:11px;color:var(--muted)}
+#copy-review [lang=ta]{font-family:HindMadurai,Latha,sans-serif}
+@media(max-width:800px){.review-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <main>
+    <section id="cinema" aria-label="Cinematic opening">
+      <div id="viewport">
+        <div id="stage">
+          <img id="plate" alt="SH001, the original BTV living-room wide shot">
+          <canvas id="book" width="2340" height="1080" aria-hidden="true"></canvas>
+          <div id="shade"></div>
+          <div id="type"></div>
+          <div id="entry">
+            <div class="entry-copy">
+              <span class="kicker">BEYOND THE VOTE</span>
+              <h1>BTV</h1>
+              <span class="entry-series">Advent 2026</span>
+              <div class="entry-actions">
+                <button id="begin" disabled>Loading artwork…</button>
+                <button id="director" class="quiet" disabled>Director mode</button>
+              </div>
+              <p id="entry-status" role="status">Preparing the offline opening</p>
+              <p class="rotate">Turn your phone sideways for the full composition.</p>
+            </div>
+          </div>
+        </div>
+        <div id="dock" hidden>
+          <button id="cine-replay">Replay</button>
+          <button id="cine-exit">Exit cinematic view</button>
+        </div>
+      </div>
+    </section>
+    <section id="review" aria-label="Director mode" hidden>
+      <div class="toolbar">
+        <button id="play">Play</button>
+        <button id="replay">Replay</button>
+        <button id="back" aria-label="Previous frame">−1 frame</button>
+        <button id="next" aria-label="Next frame">+1 frame</button>
+        <button id="full">Fullscreen</button>
+        <output id="now">0.000 s</output>
+      </div>
+      <label class="seek">Opening time<input id="seek" type="range" min="0" max="7" value="0" step=".001"></label>
+      <div class="readout"><output id="phase"></output><output id="layers"></output></div>
+      <div class="review-grid">
+        <fieldset>
+          <legend>Playback and visual layers</legend>
+          <div class="fields">
+            <label>Playback rate<select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
+            <label>Frame rate<select id="fps"><option value="60">Up to 60 fps</option><option value="30">30 fps fallback</option></select></label>
+          </div>
+          <div id="sliders" class="fields"></div>
+          <div class="checks">
+            <label><input id="type-on" type="checkbox" checked> Typography</label>
+            <label><input id="texture" type="checkbox" checked> Printed paper grain</label>
+            <label><input id="reading" type="checkbox"> Extended headline arrangement</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Music audition</legend>
+          <label>Track<select id="track"><option value="">Silent</option></select></label>
+          <div id="audio-controls" class="fields"></div>
+          <p id="credit"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Director notes</legend>
+          <label>Comments<textarea id="comments" rows="3"></textarea></label>
+          <button id="export">Export review configuration</button>
+        </fieldset>
+      </div>
+      <details><summary>Opening wording</summary><div id="copy-review"></div></details>
+    </section>
+  </main>
+  <script>
+window.BTVOpeningData={"timeline":{"duration":7,"composition":[2340,1080],"fps":[60,30],"spreadStarts":[0,0.42,0.81,1.2,1.59,1.96,2.33,2.7,3.07,3.47,3.88,4.34,4.84,5.4],"spreads":[[1,3,5,7],[6,2,4,8],[9,11,12,10],[13,14,16,15],[17,18,20,19],[24,21,22,23],[25,27,26,28],[30,29,31,32],[33,35,34,36],[38,37,39,40],[41,42,44,43],[45,46,48,47],[49,50,51,52],[53,54,55,56]],"panels":[{"name":"Primary moving page","x":0.34,"y":0.53,"w":0.66,"h":0.98,"z":0.3,"roll":-5.8,"stagger":0},{"name":"Distant upper page","x":0.77,"y":0.26,"w":0.55,"h":0.62,"z":0.03,"roll":4.8,"stagger":0.078},{"name":"Secondary lower page","x":0.8,"y":0.73,"w":0.6,"h":0.66,"z":0.19,"roll":-3.3,"stagger":0.035},{"name":"Foreground insert","x":0.55,"y":0.7,"w":0.31,"h":0.45,"z":0.5,"roll":8.6,"stagger":0.105}],"transition":{"releaseStart":5.96,"resolveStart":6.5,"cleanPlateComplete":6.965,"handover":7,"plate":"SH001","frameTreatmentAfterHandover":"Original 2340 × 1080 PNG, contain, no overlays"},"lighting":{"ink":[0.035,0.023,0.016],"paper":[0.24,0.174,0.112],"gold":[0.93,0.73,0.42]},"defaultSettings":{"curvature":0.75,"perspective":0.7,"movement":0.83,"shadow":0.7,"blur":0.47,"texture":true,"type":true,"reading":false}},"typography":{"displayFont":"Archivo Black","tamilFont":"Hind Madurai SemiBold","phases":[{"id":"identity","start":0,"end":1.54,"lead":"BTV","above":"BEYOND THE VOTE","below":"PRESENTS"},{"id":"advent","start":1.49,"end":3.54,"lead":"ADVENT 2026","below":"COMIC SERIES"},{"id":"theme","start":3.48,"end":5.13,"lead":"THEME 01"},{"id":"part","start":5,"end":6.87,"lead":"PART 01","tamil":"எல்லா வீட்டுக்கும் Carol அவசியமில்லை"}],"themeHeadline":"365 நாளும் எங்க ஆதரவு வேணும்… ஒரே ஒரு நாள் எங்களை பார்க்க நேரமில்லையா?","headline":{"start":3.27,"end":5.14},"directorReadingArrangement":{"start":1.65,"end":5.2,"label":"Extended headline arrangement"}},"images":[{"n":1,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/c705ac1ef2db731c1dc63cf2.webp"},{"n":2,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/67f7553269aa7a9cb5759246.webp"},{"n":3,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/e2745dd07974a50688b24390.webp"},{"n":4,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/e433c5f408c6c1ff8e52b239.webp"},{"n":5,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/cbecea3987ed5c5f09cd1e38.webp"},{"n":6,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/d2a36da94dc1a681182c0fe4.webp"},{"n":7,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/0a35e050c938d382fa839f9a.webp"},{"n":8,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/3f3e17b9d45e5720c10de44b.webp"},{"n":9,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/b1e4f7336e621055b4a4b746.webp"},{"n":10,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/04d478576f5566c097136d78.webp"},{"n":11,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/b6913223ff4b81f249791b52.webp"},{"n":12,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/2697c0c57195538ca2884cc5.webp"},{"n":13,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/31fecc18a60e9fb9319fab1c.webp"},{"n":14,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/aba5551e64e85325cc9e6b36.webp"},{"n":15,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/97e03d61fb9d0bbd6cfa1634.webp"},{"n":16,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/242bc567abafbd1424c75c7f.webp"},{"n":17,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/8e8e3503e9830d0aa7f95ead.webp"},{"n":18,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/204cca66fcac966c6c674199.webp"},{"n":19,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/875759fc7b7fb26d6a25e391.webp"},{"n":20,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/80029b08f9d7523fc57964fb.webp"},{"n":21,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/2b4c28758a88417d3025c6fd.webp"},{"n":22,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/10cbcae692e414e0c77dc65c.webp"},{"n":23,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/b4478ec5cb8d436e216e5346.webp"},{"n":24,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/658361bff0efa448549bb70a.webp"},{"n":25,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/d0bb7125e01bda52c38a34a7.webp"},{"n":26,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/f675f70bdee2a331d2387982.webp"},{"n":27,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/14aea5be6dfe9a8a1c3a3d96.webp"},{"n":28,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/6521c277c67a581b21218e0d.webp"},{"n":29,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/d30c7352d85a7c17f722c43f.webp"},{"n":30,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/403c312fb450751dd0212a5d.webp"},{"n":31,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/bb540e682d6f9fde80af899d.webp"},{"n":32,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/102a85e627355d167b5b5cd9.webp"},{"n":33,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/b650860e5302ffd7093ae061.webp"},{"n":34,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/1f8b6ed75c9d3ff779973b4e.webp"},{"n":35,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/799c62609701a6d6c5c9f851.webp"},{"n":36,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/38bb8e4734b520cb903bc6a8.webp"},{"n":37,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/a318da5457fd13c04c63a254.webp"},{"n":38,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/70410f0a05fc9e60de9f96c1.webp"},{"n":39,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/9e868ecef7936afafcfe39db.webp"},{"n":40,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/31439b8defcd2bcbc53e3565.webp"},{"n":41,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/433511898b6dc2641dfcf209.webp"},{"n":42,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/ddec9980d81a7c1edb285348.webp"},{"n":43,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/69503b4203b62a562714ee9f.webp"},{"n":44,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/73babe27ca15bd91fdd80910.webp"},{"n":45,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/b282c98b08ab39d6328b2fc1.webp"},{"n":46,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/ccb5d733c57be44cd6bd3c3c.webp"},{"n":47,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/7acc229b1e6523f8bc65e4e7.webp"},{"n":48,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/a8ebd38b04288fb328d25ae5.webp"},{"n":49,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/18a07e70832e3c91166a52c1.webp"},{"n":50,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/4963fb16d70e2e0f6a85241f.webp"},{"n":51,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/12a048d80b1ec59545696369.webp"},{"n":52,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/d6f0a55970111e0cf6efa534.webp"},{"n":53,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/661e9b933c7e91f6c140f564.webp"},{"n":54,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/2167b690d0e32fcbec012143.webp"},{"n":55,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/0e31aba425a60a35b640d83e.webp"},{"n":56,"src":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/4b1487a33762e0d6816437ce.webp"}],"plate":"https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/opening/810e047f9efb8660a10ca6fc.png","audio":{"defaultTrack":"","track":"BTV-A-GO01","asset":"BTV-A-GO01.mp3","title":"BWV 988 · Aria","credit":"J. S. Bach, BWV 988 · Aria; piano by Kimiko Ishizaka, Open Goldberg Variations (2012). https://archive.org/details/The_Open_Goldberg_Variations-11823. CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/","licence":"CC0 1.0","licenceURL":"https://creativecommons.org/publicdomain/zero/1.0/","source":"https://archive.org/details/The_Open_Goldberg_Variations-11823","sha256":"a04e272d4f134c2bf882b1e34cae18e5571fc2cb44aa89ba28e853969cdbb38c","length":299.52,"onset":0,"offset":1.63,"volume":0.45,"fadeIn":0.32,"fadeOut":0.6,"accent":7,"decision":"Audition only","src":""}};
+</script>
+<script>
+(() => {
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const smooth=(a,b,t)=>{const p=clamp((t-a)/(b-a));return p*p*(3-2*p);};
+  const vertex=`
+    attribute vec2 point;
+    uniform vec4 box;
+    uniform vec4 pose;
+    uniform vec4 camera;
+    uniform vec4 fold;
+    varying vec2 uv;
+    varying float ridge;
+    void main(){
+      uv=point;
+      float u=point.x, v=point.y;
+      float bend=fold.x;
+      float ramp=smoothstep(.03,.94,u);
+      float theta=bend*(.67+fold.y*.55*ramp);
+      float x=(cos(theta)*u-.5)*box.z;
+      float y=(v-.5)*box.w + sin(theta)*u*(.12+(.5-v)*.09)*box.w;
+      float z=sin(theta)*u*box.z*.85;
+      ridge=clamp(abs(sin(theta))*(.23+.77*ramp),0.,1.);
+      float r=pose.x;
+      vec2 q=vec2(x*cos(r)-y*sin(r)*.46153846,x*sin(r)*2.1666667+y*cos(r));
+      q=q*pose.y;
+      vec2 pivot=box.xy + pose.zw;
+      q=q/(1.0-clamp(z*camera.z,-.22,.46))+pivot-.5;
+      float c=cos(camera.w),s=sin(camera.w);
+      q=vec2(q.x*c-q.y*s*.46153846,q.x*s*2.1666667+q.y*c)*camera.y;
+      q.x+=camera.x;
+      gl_Position=vec4(2.*q.x,-2.*q.y,0.,1.);
+    }`;
+  const fragment=`
+    precision mediump float;
+    varying vec2 uv;
+    varying float ridge;
+    uniform sampler2D paper;
+    uniform vec4 treatment;
+    uniform vec4 ink;
+    uniform vec4 flags;
+    void main(){
+      vec2 p=.5+(uv-.5)*treatment.xy;
+      vec3 tex=texture2D(paper,p).rgb;
+      if(treatment.z>.0002){
+        vec2 stepV=vec2(treatment.z,-treatment.z*.18);
+        tex=.56*tex+.22*texture2D(paper,p+stepV).rgb+.22*texture2D(paper,p-stepV).rgb;
+      }
+      float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+      vec3 paperEdge=mix(vec3(.15,.101,.060),vec3(.92,.72,.47),ridge*.67);
+      vec3 shades=mix(tex,paperEdge,1.-smoothstep(.004,.011,edge));
+      if(!gl_FrontFacing) shades=mix(shades*.32,vec3(.20,.142,.093),.32);
+      float crest=pow(ridge,4.);
+      shades=shades*(1.-.29*ridge*ink.a)+vec3(.23,.142,.07)*crest*ink.a;
+      float grain=fract(dot(floor(gl_FragCoord.xy),vec2(.75487767,.56984029)));
+      shades+=(grain-.5)*flags.y*.031;
+      if(flags.x>.5) shades=vec3(.012,.008,.006);
+      if(flags.z>.5){gl_FragColor=vec4(ink.rgb,1.);return;}
+      gl_FragColor=vec4(shades*flags.w,treatment.w);
+    }`;
+
+  function create(canvas,config,plates) {
+    const gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+    if(!gl)throw Error('This preview requires WebGL. Open it in Chrome or Edge with hardware acceleration available.');
+    function shader(type,source){
+      const result=gl.createShader(type);
+      gl.shaderSource(result,source);gl.compileShader(result);
+      if(!gl.getShaderParameter(result,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(result));
+      return result;
+    }
+    const program=gl.createProgram();
+    gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));
+    gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const vertices=[];
+    for(let i=0;i<32;i++){
+      const left=i/32,right=(i+1)/32;
+      vertices.push(left,0,left,1,right,0,right,0,left,1,right,1);
+    }
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+    const attr=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+    const uniforms=Object.fromEntries(['box','pose','camera','fold','treatment','ink','flags'].map(name=>[name,gl.getUniformLocation(program,name)]));
+    const set=(name,values)=>gl.uniform4fv(uniforms[name],values);
+    const textures=new Map();
+    let uploads=0, uploadMs=0, peakBytes=0, uploadPeak=0;
+    const idW=234,idH=108;
+    const capture=gl.createFramebuffer(), sample=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,sample);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,idW,idH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,capture);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,sample,0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Visibility framebuffer unavailable');
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    const pixels=new Uint8Array(idW*idH*4);
+    const currentSpread=t=>Math.max(0,config.spreadStarts.findLastIndex(start=>t>=start));
+    function bind(id){
+      const asset=plates[id], now=textures.get(id);
+      if(now){gl.bindTexture(gl.TEXTURE_2D,now.texture);return;}
+      const start=performance.now(), texture=gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,asset);
+      textures.set(id,{texture,bytes:asset.width*asset.height*4});
+      const elapsed=performance.now()-start;
+      uploads++;uploadMs+=elapsed;uploadPeak=Math.max(uploadPeak,elapsed);
+      peakBytes=Math.max(peakBytes,[...textures.values()].reduce((n,t)=>n+t.bytes,0));
+    }
+    function primitives(t,settings) {
+      const index=currentSpread(t), previous=index-1, release=config.transition.releaseStart;
+      const calm=1-.58*smooth(3.4,6.4,t);
+      const follow=1-smooth(config.transition.resolveStart,config.transition.cleanPlateComplete,t);
+      const camera=[Math.sin(t*1.8)*.029*calm*settings.movement,1.04+Math.sin(t*2.16)*.029*follow,
+        settings.perspective,Math.sin(t*1.56-.2)*.039*calm*settings.movement];
+      const exposure=(.32+.68*smooth(0,.68,t))*(.95+.05*Math.sin(t*2.4));
+      const layers=[];
+      for(const spread of [index,previous]){
+        if(spread<0)continue;
+        const panels=config.spreads[spread];
+        const boundary=config.spreadStarts[spread+1]??(release+.45);
+        const turnLength=t<3.7?.30:.37;
+        for(const slot of [1,2,0,3]){
+          const panel=config.panels[slot],id=panels[slot];
+          const p=smooth(boundary+panel.stagger,boundary+panel.stagger+turnLength,t);
+          if(p>=.995)continue;
+          const rhythm=Math.sin((spread%4-1.5)*.7);
+          const x=panel.x+rhythm*(slot===3?.12:.028);
+          const y=panel.y+Math.cos(spread*1.28+slot)*.04;
+          const w=panel.w*(1+rhythm*.045);
+          const h=panel.h*(1+.045*Math.cos(spread+slot));
+          const lift=p*settings.movement;
+          const roll=(panel.roll+2.8*rhythm)*Math.PI/180+lift*.28;
+          const box=[x,y,w,h];
+          const pose=[roll,1+panel.z*.12+lift*.10,-lift*(.19+panel.z*.25),-lift*.045];
+          const turn=[p*(2.36+settings.movement*.55),settings.curvature,0,0];
+          const blur=settings.blur*.030*Math.sin(p*Math.PI);
+          const sourceAspect=plates[id].width/plates[id].height;
+          const destAspect=w/h*2340/1080;
+          const crop=[Math.min(1,destAspect/sourceAspect),Math.min(1,sourceAspect/destAspect),blur,
+            (1-smooth(.86,.995,p))*follow];
+          layers.push({id,slot,box,pose,turn,crop,p,exposure:exposure*(slot===1?.82:slot===2?.93:1)});
+        }
+      }
+      return {layers,camera,exposure,index,follow};
+    }
+    function draw(id,box,pose,camera,fold,crop,ink,flags){
+      bind(id);
+      set('box',box);set('pose',pose);set('camera',camera);set('fold',fold);
+      set('treatment',crop);set('ink',ink);set('flags',flags);
+      gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
+    }
+    function paint(t,settings,measure=false){
+      const scene=primitives(t,settings);
+      const {layers,camera,index,follow,exposure}=scene;
+      gl.bindFramebuffer(gl.FRAMEBUFFER,measure?capture:null);
+      gl.viewport(0,0,measure?idW:canvas.width,measure?idH:canvas.height);
+      gl.clearColor(...config.lighting.ink,1);gl.clear(gl.COLOR_BUFFER_BIT);
+      if(measure)gl.disable(gl.BLEND);
+      else{
+        gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        draw(config.spreads[index][0],[.5,.5,1.4,1.45],[0,1,0,0],camera,[0,0,0,0],
+          [1,1,0,.92*follow],[0,0,0,0],[0,0,0,exposure*.34]);
+      }
+      for(const layer of layers){
+        const {id,box,pose,turn,crop,p,exposure}=layer;
+        if(crop[3]<.05)continue;
+        if(!measure&&settings.shadow>0&&(layer.slot===0||layer.slot===3)){
+          const cast=[pose[0],pose[1]*1.005,pose[2]+.010+.013*p,pose[3]+.018];
+          draw(id,box,cast,camera,turn,[1,1,0,crop[3]*settings.shadow*.56],[0,0,0,0],[1,0,0,1]);
+        }
+        draw(id,box,pose,camera,turn,crop,[id/255,0,0,settings.shadow],
+          [0,settings.texture?1:0,measure?1:0,exposure]);
+      }
+      const keep=new Set(config.spreads.slice(Math.max(0,index-1),index+2).flat());
+      for(const [id,entry] of textures)if(!keep.has(id)){gl.deleteTexture(entry.texture);textures.delete(id);}
+      if(!measure)return scene;
+      gl.readPixels(0,0,idW,idH,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      const tally={};
+      for(let i=0;i<pixels.length;i+=4){
+        const id=pixels[i];
+        if(id>0&&id<=56&&pixels[i+1]===0&&pixels[i+2]===0)tally[id]=(tally[id]||0)+1/(idW*idH);
+      }
+      return tally;
+    }
+    function warm(t){
+      const i=currentSpread(t);
+      for(const id of config.spreads.slice(i,i+2).flat())bind(id);
+    }
+    const debug=gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer=gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
+    const stats=()=>({uploads,uploadMs,uploadPeak,peakTextureBytes:peakBytes,maxTexture:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+      renderer,software:/swiftshader|llvmpipe|software/i.test(renderer)});
+    return {paint,warm,stats};
+  }
+  window.BTVPage={create,clamp,smooth};
+})();
+
+</script>
+<script>
+(() => {
+  const data=window.BTVOpeningData, config=data.timeline, $=id=>document.getElementById(id);
+  const {clamp,smooth}=window.BTVPage;
+  const limit=config.duration, settings={...config.defaultSettings};
+  const audioConfig={...data.audio};
+  const review={audio:audioConfig,settings,comments:'',fps:60,rate:1};
+  const metadata={assets:0,readyMs:0,decodeMs:0,decodedBytes:0,frameIntervals:[],frameWork:[]};
+  const mobile=matchMedia('(any-pointer: coarse)');
+  let engine, time=0, mode='entry', active=false, raf, started, last, dockTimer, audio, warmed=-1;
+  let ready=false, failure='', lastLayerTime=-1, captureOnly=false;
+  const content=(parent,tag,className,value)=>{
+    const element=document.createElement(tag);element.className=className;element.textContent=value;parent.append(element);return element;
+  };
+  const titles=data.typography.phases.map(phase=>{
+    const node=content($('type'),'div','title '+phase.id,'');
+    if(phase.above)content(node,'div','kicker',phase.above);
+    content(node,'div','lead',phase.lead);
+    if(phase.below)content(node,'div','kicker',phase.below);
+    if(phase.tamil)content(node,'div','tamil',phase.tamil).lang='ta';
+    content($('copy-review'),'p','', [phase.above,phase.lead,phase.below].filter(Boolean).join(' · '));
+    if(phase.tamil)content($('copy-review'),'p','',phase.tamil).lang='ta';
+    return {phase,node};
+  });
+  const headline=content($('type'),'div','theme-line',data.typography.themeHeadline);
+  headline.lang='ta';
+  content($('copy-review'),'p','',data.typography.themeHeadline).lang='ta';
+  function typography(t){
+    $('type').hidden=t>=limit||!settings.type;
+    for(const {phase,node} of titles){
+      const alpha=smooth(phase.start,phase.start+.20,t)*(1-smooth(phase.end-.23,phase.end,t));
+      node.hidden=alpha<=0;
+      node.style.opacity=alpha;
+      node.style.transform='translate('+(-1.6*(1-alpha))+'cqw,-50%) scale('+(.982+.018*alpha)+')';
+    }
+    const beat=settings.reading?data.typography.directorReadingArrangement:data.typography.headline;
+    headline.classList.toggle('extended',settings.reading);
+    const alpha=smooth(beat.start,beat.start+.22,t)*(1-smooth(beat.end-.20,beat.end,t));
+    headline.hidden=alpha<=0;headline.style.opacity=alpha;
+  }
+  function syncAudio(force=false) {
+    const cues=review.audio;
+    if(!active||!cues.selected||time<cues.onset||time>=cues.accent){audio?.pause();return;}
+    if(!audio){
+      audio=new Audio(data.audio.src);
+      audio.onloadedmetadata=()=>syncAudio(true);
+    }
+    const age=time-cues.onset, position=cues.offset+age;
+    if(Number.isFinite(audio.duration)&&position>=audio.duration){audio.pause();return;}
+    const gain=Math.min(1,cues.fadeIn?age/cues.fadeIn:1,cues.fadeOut?(cues.accent-time)/cues.fadeOut:1);
+    audio.volume=clamp(cues.volume*gain);
+    audio.playbackRate=review.rate;
+    if(audio.readyState>0&&(force||Math.abs(audio.currentTime-position)>.18))audio.currentTime=position;
+    if(audio.paused)audio.play().catch(()=>{});
+  }
+  const setClock=t=>{time=clamp(t,0,limit);started=performance.now()-time*1000/review.rate;};
+  function render(force=false){
+    if(!ready||mode==='entry')return;
+    const resolved=time>=config.transition.cleanPlateComplete;
+    $('book').hidden=resolved;$('shade').hidden=resolved;
+    typography(time);
+    const alpha=1-smooth(config.transition.resolveStart,config.transition.cleanPlateComplete,time);
+    $('book').style.opacity=alpha;$('shade').style.opacity=alpha;
+    let scene;
+    if(!resolved){
+      scene=engine.paint(time,settings);
+      if(active&&scene.index!==warmed){
+        warmed=scene.index;
+        engine.warm(time);
+      }
+    }
+    $('now').value=time.toFixed(3)+' s';
+    $('seek').value=time;
+    $('play').textContent=active?'Pause':time>=limit?'Replay':'Play';
+    const phase=data.typography.phases.findLast(phase=>time>=phase.start);
+    $('phase').value=time>=limit?'SH001 · original plate':time>=config.transition.resolveStart?'Opening-to-SH001':phase.lead;
+    if(!captureOnly&&mode==='director'&&(!active||time-lastLayerTime>.26)){
+      const visible=resolved?['SH001']:Object.entries(engine.paint(time,settings,true)).filter(([,area])=>area>.002)
+        .map(([id])=>'SH'+id.padStart(3,'0'));
+      $('layers').value='Visible artwork · '+visible.join(' / ');
+      lastLayerTime=time;
+    }
+    syncAudio(force);
+  }
+  function frame(now){
+    if(!active)return;
+    const t=(now-started)/1000*review.rate;
+    if(t>=limit||!last||now-last>=1000/review.fps-2){
+      const work=performance.now();
+      if(last)metadata.frameIntervals.push(now-last);
+      last=now;time=clamp(t,0,limit);
+      render();metadata.frameWork.push(performance.now()-work);
+    }
+    if(time>=limit)pause();
+    else raf=requestAnimationFrame(frame);
+  }
+  function play(){
+    if(!ready||active)return;
+    if(time>=limit)time=0;
+    const software=engine.stats().software;
+    const cap=software?(review.fps===30?680:880):config.composition[0];
+    const width=Math.min(cap,Math.max(520,Math.round($('stage').clientWidth*devicePixelRatio)));
+    $('book').width=width;$('book').height=Math.round(width*6/13);
+    setClock(time);last=0;warmed=-1;
+    metadata.frameIntervals=[];metadata.frameWork=[];
+    active=true;render(true);wake();
+    raf=requestAnimationFrame(frame);
+  }
+  function pause(){
+    active=false;cancelAnimationFrame(raf);audio?.pause();
+    render();wake();
+  }
+  function seek(t){
+    setClock(t);render(true);
+  }
+  function replay(){
+    pause();seek(0);play();
+  }
+  function wake(){
+    clearTimeout(dockTimer);
+    $('dock').classList.remove('sleep');
+    if(active&&mode==='cinema')dockTimer=setTimeout(()=>$('dock').classList.add('sleep'),1450);
+  }
+  function enterDirector(){
+    if(!ready)return;
+    mode='director';$('entry').hidden=true;$('review').hidden=false;$('dock').hidden=true;
+    $('cinema').classList.remove('fallback','turn');
+    if(document.fullscreenElement===$('cinema'))document.exitFullscreen().catch(()=>{});
+    pause();
+  }
+  async function fullscreen(){
+    $('cinema').classList.toggle('turn',mobile.matches);
+    try{
+      await $('cinema').requestFullscreen({navigationUI:'hide'});
+      if(mobile.matches)try{await screen.orientation?.lock?.('landscape');}catch{}
+    }catch{if(mode==='cinema')$('cinema').classList.add('fallback');}
+  }
+  function cinema(){
+    if(!ready)return;
+    const start=mode==='entry';
+    mode='cinema';$('entry').hidden=true;$('review').hidden=true;$('dock').hidden=false;
+    fullscreen();
+    if(start)replay();else wake();
+    if(active)$('dock').classList.add('sleep');
+  }
+  document.addEventListener('fullscreenchange',()=>{
+    if(mode==='cinema'&&!document.fullscreenElement&&!$('cinema').classList.contains('fallback'))enterDirector();
+    if(!document.fullscreenElement)screen.orientation?.unlock?.();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pause();});
+  $('begin').onclick=cinema;$('director').onclick=enterDirector;$('full').onclick=cinema;
+  $('cine-exit').onclick=enterDirector;$('cine-replay').onclick=$('replay').onclick=replay;
+  $('play').onclick=()=>active?pause():play();
+  $('seek').oninput=()=>{const target=+$('seek').value;pause();seek(target);};
+  $('back').onclick=()=>{pause();seek(time-1/review.fps);};
+  $('next').onclick=()=>{pause();seek(time+1/review.fps);};
+  for(const id of ['rate','fps'])$(id).onchange=()=>{review[id]=+$(id).value;setClock(time);last=0;syncAudio(true);};
+  $('cinema').addEventListener('pointerdown',wake);
+  $('cinema').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')wake();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&mode==='cinema'&&!document.fullscreenElement)enterDirector();
+    if(mode==='entry'||e.target.closest?.('button,input,textarea,select'))return;
+    if(e.code==='Space'){e.preventDefault();active?pause():play();}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();seek(time+(e.key==='ArrowLeft'?-1:1)/review.fps);}
+  });
+  for(const [id,key] of [['type-on','type'],['texture','texture'],['reading','reading']])$(id).onchange=()=>{
+    settings[key]=$(id).checked;render();
+  };
+  function field(host,key,label,value,min,max,step,range,update){
+    const name=content(host,'label','',label), input=document.createElement('input');
+    Object.assign(input,{id:key,type:range?'range':'number',min,max,step,value});
+    input.addEventListener(range?'input':'change',()=>{
+      if(!Number.isFinite(input.valueAsNumber))return;
+      input.value=clamp(input.valueAsNumber,min,max);
+      update(+input.value);
+    });
+    name.append(input);
+  }
+  for(const [key,label] of [['curvature','Page curvature'],['perspective','Perspective'],['movement','Page movement'],
+    ['shadow','Moving shadows'],['blur','Direction blur']]){
+    field($('sliders'),key,label,settings[key],0,1,.01,true,value=>{settings[key]=value;render();});
+  }
+  $('track').append(new Option(data.audio.title,data.audio.track));
+  $('track').onchange=()=>{audioConfig.selected=$('track').value;syncAudio(true);};
+  $('credit').textContent=data.audio.credit+' Trim, timing and fades are audition settings.';
+  for(const [key,label,min,max] of [['onset','Onset (s)',0,6.95],['offset','Source offset (s)',0,Math.max(0,data.audio.length-7)],
+    ['volume','Volume',0,1],['fadeIn','Fade in (s)',0,7],['fadeOut','Fade out (s)',0,7],['accent','Musical endpoint (s)',0,7]]){
+    field($('audio-controls'),key,label,audioConfig[key],min,max,.01,key==='volume',value=>{audioConfig[key]=value;syncAudio(true);});
+  }
+  $('export').onclick=()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({...review,comments:$('comments').value,version:'V01'},null,2)],{type:'application/json'}));
+    link.download='BTV_OPENING_DIRECTOR_REVIEW_V01.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  const boot=performance.now(), plates={};
+  async function decode(encoded){
+    const start=performance.now();
+    const image=new Image();image.crossOrigin="anonymous";image.src=encoded.src;await image.decode();
+    plates[encoded.n]=image;
+    metadata.assets++;metadata.decodedBytes+=image.width*image.height*4;
+    metadata.decodeMs+=performance.now()-start;
+  }
+  async function load(){
+    $('plate').src=data.plate;
+    await Promise.all([$('plate').decode(),document.fonts.load('20px ArchivoBlack'),document.fonts.load('600 20px HindMadurai','தமிழ்')]);
+    let cursor=0;
+    await Promise.all(Array.from({length:4},async()=>{
+      while(cursor<data.images.length)await decode(data.images[cursor++]);
+    }));
+    engine=window.BTVPage.create($('book'),config,plates);
+    engine.warm(0);
+    engine.paint(.32,settings);
+    typography(0);
+    $('entry-status').textContent='';
+    $('begin').textContent='Play opening';
+    ready=true;
+    $('director').disabled=$('begin').disabled=false;
+    metadata.readyMs=performance.now()-boot;
+  }
+  load().catch(error=>{
+    failure=error.message;
+    $('entry-status').textContent=failure;
+    $('begin').textContent='Opening unavailable';
+  });
+  window.BTVOpening={
+    snapshot:()=>({ready,failure,time,mode,active,metadata:{...metadata,...engine?.stats()},
+      phase:$('phase').value,fullscreen:!!document.fullscreenElement,track:audio?{time:audio.currentTime,paused:audio.paused,gain:audio.volume}:null}),
+    capture:t=>{if(mode==='entry')enterDirector();pause();seek(t);},
+    exportFrame:t=>{
+      if(mode==='entry')enterDirector();
+      captureOnly=true;active=false;cancelAnimationFrame(raf);
+      seek(t);
+      captureOnly=false;
+    },
+    visibility:t=>engine.paint(clamp(t,0,limit),settings,true),
+    review:()=>({...review,comments:$('comments').value})
+  };
+})();
+
+</script>
+</body>
+</html>
+<style>main{max-width:none;padding:0}#cinema{width:100vw;height:100vh;aspect-ratio:auto}#review,#entry,#dock{display:none!important}body{overflow:hidden}</style>
