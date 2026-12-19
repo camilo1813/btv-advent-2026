@@ -885,6 +885,7 @@ window.NARRATIVE=window.BTV_WEB.narrative;
   }
   function render(){
     if(!ready)return;
+    BTV_WEB.sample?.();
     const index=findShot(), isOpening=t<7000&&mode!=='entry', closing=t>=plan.closing.start;
     if(mode!=='entry'&&requiredPlate(t)!==null){
       // Keep the last complete composition together while a seek loads its new plate.
@@ -1005,6 +1006,7 @@ window.NARRATIVE=window.BTV_WEB.narrative;
   function stopImageHold(){
     if(!imageHold)return;
     clearTimeout(imageHold.timer);
+    BTV_WEB.buffer?.(false,t,performance.now()-imageHold.since);
     imageHold=null;
     $('publication-buffer').hidden=true;
   }
@@ -1014,12 +1016,14 @@ window.NARRATIVE=window.BTV_WEB.narrative;
     media.pause();
     media.currentTime=t/1000;
     $('publication-buffer').hidden=false;
+    BTV_WEB.buffer?.(true,t);
     const poll=async()=>{
       if(imageHold!==hold)return;
       const now=performance.now();
       if(now-hold.since>=15000){
         pause();
         status('The next 2K image is unavailable. Check your connection and choose Play to retry.');
+        BTV_WEB.assetError?.(t);
         return;
       }
       const item=acquire(index);

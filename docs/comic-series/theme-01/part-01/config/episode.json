@@ -10,5 +10,10 @@
   ],
   "mediaBase": "https://btv-t01-p01-media.camilo-sunny.workers.dev/btv/comic-series/theme-01/part-01/v06-1/",
   "canonical": "https://camilo1813.github.io/btv-advent-2026/comic-series/theme-01/part-01/",
+  "analytics": {
+    "enabled": true,
+    "siteId": "68336a63-a63c-46ff-bb76-565fa014b543",
+    "tracker": "https://cloud.umami.is/script.js"
+  },
   "scope": "Public release"
 }
