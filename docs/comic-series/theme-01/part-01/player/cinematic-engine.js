@@ -786,8 +786,23 @@ window.NARRATIVE=window.BTV_WEB.narrative;
     metric.maxBytes=Math.max(metric.maxBytes,[...cache.values()].filter(x=>x.ready)
       .reduce((n,e)=>n+e.image.naturalWidth*e.image.naturalHeight*4,0));
   }
-  function setSource(element,img){
-    if(element.src!==img.src)element.src=img.src;
+  function mountPlate(id,image){
+    const layer=$(id);
+    if(layer===image)return image;
+    // Keep the decoded image when a transition promotes it to the main layer.
+    if(image.isConnected){
+      const placeholder=document.createElement('img');
+      placeholder.id=image.id;
+      placeholder.alt='';
+      placeholder.hidden=true;
+      image.replaceWith(placeholder);
+    }
+    image.id=id;
+    image.alt='';
+    image.hidden=layer.hidden;
+    image.removeAttribute('style');
+    layer.replaceWith(image);
+    return image;
   }
   function findShot(){
     return t<7000?-1:plan.shots.findLastIndex(s=>t>=s.start);
@@ -871,6 +886,13 @@ window.NARRATIVE=window.BTV_WEB.narrative;
   function render(){
     if(!ready)return;
     const index=findShot(), isOpening=t<7000&&mode!=='entry', closing=t>=plan.closing.start;
+    if(mode!=='entry'&&requiredPlate(t)!==null){
+      // Keep the last complete composition together while a seek loads its new plate.
+      prepare(index);
+      $('publication-buffer').hidden=false;
+      return;
+    }
+    if(!imageHold)$('publication-buffer').hidden=true;
     $('opening').hidden=!isOpening;
     $('ending').hidden=!closing;$('incoming').hidden=true;$('fold').hidden=true;
     const nt=t-V05_CRITICAL.ring;
@@ -899,22 +921,27 @@ window.NARRATIVE=window.BTV_WEB.narrative;
         expressionDraw=s.expression?window.BTVExpressionMotion.make($('expression'),data.assets[s.expression.asset]):null;
       }
       const current=acquire(index), next=acquire(index+1);
-      if(current.ready){setSource($('plate'),current.image);$('plate').alt=s.id+' · '+s.analysis;}
+      if(current.ready){
+        mountPlate('plate',current.image).alt=s.id+' · '+s.analysis;
+        const ink=$('v05-ink');
+        if(index===plan.shots.length-1&&ink.src!==current.image.src)ink.src=current.image.src;
+      }
       else if(playing)metric.misses++;
       const pose=camera.state(s,closing?s.end:t,showCamera);
       $('plate').style.transform=camera.transform(pose);
       const reelCut=calibrating&&data.calibration[reelIndex+1]!==index+1;
       const lamp=s.effects.find(e=>e.type==='headlamp'&&t>=e.start);
       if(lamp&&comparison==='E'&&next?.ready){
-        const incoming=$('incoming');
-        setSource(incoming,next.image);incoming.hidden=false;
+        const incoming=mountPlate('incoming',next.image);
+        incoming.hidden=false;
         incoming.style.opacity=smooth((t-lamp.start)/(lamp.settled-lamp.start));
         incoming.style.clipPath='none';
         incoming.style.transform=camera.transform(pose);
       }else if(!reelCut&&['D','E'].includes(comparison)&&!review.reduced&&s.trans.duration>0&&t>=s.trans.start&&!closing&&next?.ready&&current.ready){
-        setSource($('incoming'),next.image);$('incoming').hidden=false;
+        const incoming=mountPlate('incoming',next.image);
+        incoming.hidden=false;
         const nextPose=camera.state(plan.shots[index+1],s.end,showCamera);
-        window.NarrativeTransitions.render((s.id==='SH002'||s.id==='SH003'||s.id==='SH009'||s.id==='SH010')?'TR11':s.trans.type,(t-s.trans.start)/s.trans.duration,$('incoming'),$('plate'),$('fold'),current.image,pose,nextPose,
+        window.NarrativeTransitions.render((s.id==='SH002'||s.id==='SH003'||s.id==='SH009'||s.id==='SH010')?'TR11':s.trans.type,(t-s.trans.start)/s.trans.duration,incoming,$('plate'),$('fold'),current.image,pose,nextPose,
           Math.sign(s.cinematic.bias[0])||1);
       }
       const active=!closing&&s.blocks.find(b=>t>=b.start&&t<b.end);
@@ -970,7 +997,8 @@ window.NARRATIVE=window.BTV_WEB.narrative;
     if(!acquire(index).ready)return index;
     const comparison=mode==='director'?$('comparison').value:'E';
     const lamp=comparison==='E'&&shot.effects.some(effect=>effect.type==='headlamp'&&value>=effect.start);
-    const transition=['D','E'].includes(comparison)&&!review.reduced&&value<plan.closing.start&&shot.trans.duration>0&&value>=shot.trans.start;
+    const reelCut=calibrating&&data.calibration[reelIndex+1]!==index+1;
+    const transition=!reelCut&&['D','E'].includes(comparison)&&!review.reduced&&value<plan.closing.start&&shot.trans.duration>0&&value>=shot.trans.start;
     if((lamp||transition)&&index+1<plan.shots.length&&!acquire(index+1).ready)return index+1;
     return null;
   }
@@ -1260,7 +1288,7 @@ window.NARRATIVE=window.BTV_WEB.narrative;
     }
   });
   rebuild();prepare(0);
-  acquire(0).decode.then(()=>{if(acquire(0).ready)setSource($('plate'),acquire(0).image);});
+  acquire(0).decode.then(()=>{if(acquire(0).ready)mountPlate('plate',acquire(0).image);});
   $('opening').src='./opening.html';
   Promise.all([document.fonts.load('600 20px BTVTamil','தமிழ்'),document.fonts.load('20px BTVDisplay')])
     .then(()=>{fontsReady=true;}).catch(()=>{failed=true;});

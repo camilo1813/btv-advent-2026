@@ -16,7 +16,7 @@
     window.BTV_WEB={settings,narrative:resolveMedia(narrative),dialogue,asset};
     // The native cover receives bandwidth before the opening montage and decoded scene window.
     await document.querySelector('.publication-poster')?.decode().catch(()=>{});
-    await script('./player/cinematic-engine.js?v=2');
+    await script('./player/cinematic-engine.js?v=3');
   }catch(error){
     document.getElementById('prepare-status').textContent='The episode could not load. Refresh to try again.';
     console.error(error);
