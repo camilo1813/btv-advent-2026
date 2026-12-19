@@ -14,10 +14,9 @@
     const resolveMedia=value=>typeof value==='string'&&value.startsWith('media:')?asset(value.slice(6)):
       Array.isArray(value)?value.map(resolveMedia):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,resolveMedia(v)])):value;
     window.BTV_WEB={settings,narrative:resolveMedia(narrative),dialogue,asset};
-    await script('./player/analytics.js');
     // The native cover receives bandwidth before the opening montage and decoded scene window.
     await document.querySelector('.publication-poster')?.decode().catch(()=>{});
-    await script('./player/cinematic-engine.js');
+    await script('./player/cinematic-engine.js?v=2');
   }catch(error){
     document.getElementById('prepare-status').textContent='The episode could not load. Refresh to try again.';
     console.error(error);
